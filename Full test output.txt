@@ -1,0 +1,59 @@
+─── T01  Happy path (5 mock signals) ───
+  [✓ PASS]    T01-a: schema == pf-consensus-action-v1
+  [✓ PASS]    T01-b: signal_count == 4 (1 filtered for low conf)
+  [✓ PASS]    T01-c: winning_action == rotate_yield
+  [✓ PASS]    T01-d: winning_protocol == pendle
+  [✓ PASS]    T01-e: conflict_detected == True
+  [✓ PASS]    T01-f: conflict_type is not 'none'
+  [✓ PASS]    T01-g: dissenting_agents non-empty (validator dissents)
+  [✓ PASS]    T01-h: consensus_confidence in (0, 1]
+  [✓ PASS]    T01-i: score_table has 4 entries
+  [✓ PASS]    T01-j: diagnostics.rejected_count == 1
+  [✓ PASS]    T01-k: payload_forward.schema == pf-task-v1
+
+─── T02  All signals below confidence floor ───
+  [✓ PASS]    T02-a: error == all_signals_rejected
+  [✓ PASS]    T02-b: signal_count == 0
+  [✓ PASS]    T02-c: diagnostics.rejected_count == 3
+
+─── T03  Near-tie → escalate ───
+  [✓ PASS]    T03-a: routing_hint == escalate (scores are equal)
+  [✓ PASS]    T03-b: conflict_detected == True
+
+─── T04  Single valid signal ───
+  [✓ PASS]    T04-a: signal_count == 1
+  [✓ PASS]    T04-b: no conflict (single agent)
+  [✓ PASS]    T04-c: consensus_allocation_bps == 2000
+  [✓ PASS]    T04-d: dissenting_agents is empty
+
+─── T05  Action split conflict ───
+  [✓ PASS]    T05-a: conflict_detected == True
+  [✓ PASS]    T05-b: conflict_type == action_split
+
+─── T06  Protocol divergence conflict ───
+  [✓ PASS]    T06-a: conflict_detected == True
+  [✓ PASS]    T06-b: conflict_type == protocol_divergence
+
+─── T07  Allocation spread conflict ───
+  [✓ PASS]    T07-a: conflict_detected == True (spread >= 500 bps threshold)
+  [✓ PASS]    T07-b: conflict_type == allocation_spread
+
+─── T08  Schema validation ───
+  [✓ PASS]    T08-a: bad-schema signal rejected, valid accepted
+  [✓ PASS]    T08-b: rejected_count includes bad-schema signal
+  [✓ PASS]    T08-c: arbiter still produces consensus from valid signal
+
+─── T09  Trust weight ordering ───
+  [✓ PASS]    T09-a: raw scores equal before weight application
+  [✓ PASS]    T09-b: yield_sentinel weighted score > external at equal raw score
+  [✓ PASS]    T09-c: weight ratio == 1.40/0.75 ≈ 1.867
+
+─── T10  Consensus BPS is trust-weighted average ───
+  [✓ PASS]    T10-a: consensus_bps == trust-weighted avg (3302 bps)
+
+============================================================
+  TEST RESULTS SUMMARY
+============================================================
+  33/33 tests passed  |  0 failed
+
+  All tests passed ✓

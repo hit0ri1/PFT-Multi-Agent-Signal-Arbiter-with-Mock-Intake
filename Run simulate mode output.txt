@@ -1,0 +1,127 @@
+========================================================================
+  POST FIAT SIGNAL ARBITER  —  SIMULATE MODE
+========================================================================
+
+[intake] 5 mock signals generated:
+
+  ✓  ys-node-01          rotate_yield            pendle     3800 bps  conf=0.87  pri=4
+  ✓  hm-coord-02         rotate_yield            pendle     3200 bps  conf=0.79  pri=3
+  ✓  ext-feed-07         rotate_yield            pendle     4500 bps  conf=0.61  pri=2
+  ✓  vh-monitor-03       increase_allocation     morpho     2500 bps  conf=0.71  pri=3
+  ⚠ LOW CONF  ys-node-09          rotate_yield            maple      1800 bps  conf=0.28  pri=1
+
+────────────────────────────────────────────────────────────────────────
+[arbiter] running arbitration …
+
+[arbiter] CONSENSUS ACTION OUTPUT (pf-consensus-action-v1):
+
+{
+  "schema": "pf-consensus-action-v1",
+  "consensus_id": "00d123c5-5f56-4423-9863-f41f2e2ec289",
+  "produced_at": "2026-03-11T08:48:49.578237+00:00",
+  "arbiter_version": "1.0.0",
+  "resolution_method": "weighted_matrix",
+  "signal_count": 4,
+  "participating_agents": [
+    "ys-node-01",
+    "hm-coord-02",
+    "ext-feed-07",
+    "vh-monitor-03"
+  ],
+  "winning_action": "rotate_yield",
+  "winning_protocol": "pendle",
+  "consensus_allocation_bps": 3734,
+  "consensus_confidence": 0.7484,
+  "conflict_detected": true,
+  "conflict_type": "action_split",
+  "dissenting_agents": [
+    "vh-monitor-03"
+  ],
+  "score_table": [
+    {
+      "agent_id": "ys-node-01",
+      "agent_class": "yield_sentinel",
+      "action_key": "rotate_yield::pendle",
+      "raw_score": 1.39385,
+      "trust_weight": 1.4,
+      "weighted_score": 1.95139,
+      "confidence": 0.87,
+      "allocation_bps": 3800
+    },
+    {
+      "agent_id": "hm-coord-02",
+      "agent_class": "hive_mind",
+      "action_key": "rotate_yield::pendle",
+      "raw_score": 1.0428,
+      "trust_weight": 1.25,
+      "weighted_score": 1.3035,
+      "confidence": 0.79,
+      "allocation_bps": 3200
+    },
+    {
+      "agent_id": "ext-feed-07",
+      "agent_class": "external",
+      "action_key": "rotate_yield::pendle",
+      "raw_score": 0.70095,
+      "trust_weight": 0.75,
+      "weighted_score": 0.52571,
+      "confidence": 0.61,
+      "allocation_bps": 4500
+    },
+    {
+      "agent_id": "vh-monitor-03",
+      "agent_class": "validator_health",
+      "action_key": "increase_allocation::morpho",
+      "raw_score": 0.8875,
+      "trust_weight": 1.1,
+      "weighted_score": 0.97625,
+      "confidence": 0.71,
+      "allocation_bps": 2500
+    }
+  ],
+  "routing_hint": "task_node",
+  "payload_forward": {
+    "schema": "pf-task-v1",
+    "task_id": "19813629-dfd0-42d6-b737-d0f5430e6154",
+    "action": "rotate_yield",
+    "target_protocol": "pendle",
+    "allocation_bps": 3734,
+    "confidence": 0.7484,
+    "source": "arbiter",
+    "stub": true
+  },
+  "diagnostics": {
+    "raw_signal_count": 5,
+    "accepted_count": 4,
+    "rejected_count": 1,
+    "rejected_details": [
+      {
+        "signal_id": "cdd2c8a2-35f7-4dad-a3b2-44d1351a9200",
+        "agent_id": "ys-node-09",
+        "reason": "confidence 0.28 < floor 0.35"
+      }
+    ],
+    "group_scores": {
+      "rotate_yield::pendle": 3.78061,
+      "increase_allocation::morpho": 0.97625
+    },
+    "winner_score": 3.78061,
+    "runner_up_score": 0.97625,
+    "score_delta": 2.80436,
+    "clear_winner_delta": 0.08,
+    "confidence_floor": 0.35
+  }
+}
+
+────────────────────────────────────────────────────────────────────────
+[arbiter] SUMMARY
+  Resolution method   : weighted_matrix
+  Signals accepted    : 4 / 5
+  Conflict detected   : True  (action_split)
+  Winning action      : rotate_yield → pendle
+  Consensus alloc     : 3734 bps
+  Consensus conf      : 0.7484
+  Routing hint        : task_node
+  Dissenting agents   : ['vh-monitor-03']
+  Score delta         : 2.80436  (clear-winner threshold = 0.08)
+========================================================================
